@@ -64,17 +64,28 @@ def plot_trajectory_origen_age(drift_data,bathy_data,area_colors,area_labels,bat
 
     # select lon at lat of all trajectories of given age
     age_days = drift_data['age_seconds'] / (24 * 3600)
+    
+    # ADDED during review to randomize lines (but to be reproducible)
+    ntraj = drift_data['lon'].shape[0]
+    rng = np.random.default_rng(42)
+    selected = rng.choice(ntraj,size=int(ntraj * 0.05),replace=False) # only 10% of all lines
        
     # Loop over each area and color code trajectories that end in this area with corresponding color
     # THIS COULD MAYBE BE AVOIDED IF WE ALREADY MODIFY THE .NC FILE
     for mask_i in areas_to_plot:
-        for k in range(0,drift_data['lon'].shape[0],6):   #only plot every 3rd trajectory for better visibility
+        for k in selected:   #only plot every 3rd trajectory for better visibility
             idx = np.isclose(age_days[k, :], -age, atol=0.01).argmax()
             if drift_data['area'][k,idx]==mask_i:
                 ax.plot(drift_data['lon'][k,:idx],drift_data['lat'][k,:idx],linewidth = .1,color=area_colors[mask_i-1])
                
-    # Plot bathymetry contours
+
+    # Define two levels: sea (<=0) and land (>0) 
+    levels = [-1e9, 0, 1e9] # anything below 0, and anything above 0 
+    # Colors: ocean = transparent or blue, land = white 
+    colors = ['none', 'lightgray'] # or ['lightblue', 'white'] 
+    ax.contourf(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'], levels=levels, colors=colors,zorder=10)
     ax.contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=bathy_levels,colors='black',linewidths=0.5) 
+    ax.contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=[0],colors='black',linewidths=0.5,zorder=11)
 
 
     # Add legend with colors of each area
@@ -83,15 +94,9 @@ def plot_trajectory_origen_age(drift_data,bathy_data,area_colors,area_labels,bat
     ax.set_xlabel('longitude')
     ax.set_ylabel('latitude')
     
-    
-    plt.rcParams.update({
-        "font.size": 8,
-        "axes.labelsize": 8,
-        "xtick.labelsize": 7,
-        "ytick.labelsize": 7
-    })
+    ax.set_xticks([-10,-5])
+    ax.set_yticks([40,45,50])
 
-        
 
     return ax
 
@@ -110,6 +115,13 @@ bathy_data = read_bathymetry(bathy_file)
 yrs = np.arange(1994,2004)
 mos = [2,5,8,11]
 fig, axs = plt.subplots(len(mos), len(yrs), figsize=(8,5), sharex=True, sharey=True)
+plt.rcParams.update({
+    "font.size": 8,
+    "axes.labelsize": 8,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7
+})
+    
 for i, yr in enumerate(yrs):
     for j, mo in enumerate(mos):
         sim_file = f'{sim_folder}/Connectivity_backward_{yr}_{mo:02d}.nc'
@@ -132,6 +144,12 @@ fig.savefig(f'{plot_folder}/Figure_A1_Trajectory_particles_origin_1994-2003.png'
 yrs = np.arange(2004,2014)
 mos = [2,5,8,11]
 fig, axs = plt.subplots(len(mos), len(yrs), figsize=(8,5), sharex=True, sharey=True)
+plt.rcParams.update({
+    "font.size": 8,
+    "axes.labelsize": 8,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7
+})
 for i, yr in enumerate(yrs):
     for j, mo in enumerate(mos):
         sim_file = f'{sim_folder}/Connectivity_backward_{yr}_{mo:02d}.nc'
@@ -155,6 +173,12 @@ fig.savefig(f'{plot_folder}/Figure_A1_Trajectory_particles_origin_2004-2013.png'
 yrs = np.arange(2014,2024)
 mos = [2,5,8,11]
 fig, axs = plt.subplots(len(mos), len(yrs), figsize=(8,5), sharex=True, sharey=True)
+plt.rcParams.update({
+    "font.size": 8,
+    "axes.labelsize": 8,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7
+})
 for i, yr in enumerate(yrs):
     for j, mo in enumerate(mos):
         sim_file = f'{sim_folder}/Connectivity_backward_{yr}_{mo:02d}.nc'

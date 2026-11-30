@@ -94,11 +94,11 @@ for i, age in enumerate(ages):
     # create a standalone colorbar axis
     cax = fig.add_axes([0.40, 0.9, w, 0.03])
     
-    cb = fig.colorbar(hm.collections[0],cax=cax,orientation="horizontal",label="Connectivity [%]")
+    cb = fig.colorbar(hm.collections[0],cax=cax,orientation="horizontal",label="Connectivity trend [x 0.001 %/ month]")
     
     cb.ax.xaxis.set_ticks_position('top')
     cb.ax.xaxis.set_label_position('top')
-    cb.set_label('Connectivity trend [x 0.001 %/ month]')
+   # cb.set_label('Connectivity trend [x 0.001 %/ month]')
     cb.outline.set_visible(False)
 
 
@@ -108,6 +108,13 @@ for i, age in enumerate(ages):
         axs[i].set_ylabel("Seeding subarea")
     else:
         axs[i].set_ylabel(" ")
+        
+    xlabels = ['south','west','north','Fr. shelf','Fr. slope','Sp. shelf','Sp. slope','basin']
+    ylabels = ['Fr. shelf','Fr. slope','Sp. shelf','Sp. slope','basin']
+
+    axs[i].set_xticklabels(xlabels)
+    axs[i].set_yticklabels(ylabels)
+        
     axs[i].tick_params(axis='y', labelrotation=60)
     axs[i].tick_params(axis='x', labelrotation=90)
     

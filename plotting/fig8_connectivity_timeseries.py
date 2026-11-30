@@ -102,7 +102,16 @@ pairs_deep = [
 ]
 
 
-
+area_names = {
+    'fr_shelf': 'Fr. shelf',
+    'fr_slope': 'Fr. slope',
+    'es_shelf': 'Sp. shelf',
+    'es_slope': 'Sp. slope',
+    'north': 'north',
+    'south': 'south',
+    'west': 'west',
+    'deep': 'basin'
+}
 
     
 
@@ -135,7 +144,7 @@ def plot_seasonal_cycle(k,pairs,col):
         
         # Plot seasonal cycle
         axs[k,j].plot(seasonal_cycle.index, seasonal_cycle.values, color=col(i),
-                    label=f'{orig} → {seed}')
+                label=f"{area_names[orig]} → {area_names[seed]}")
         
         axs[k,j].fill_between(seasonal_cycle.index,
                     seasonal_cycle - seasonal_std,

@@ -29,7 +29,7 @@ sim_folder = '/data2/BIOCEAN5D/Connectivity/2026_01_08_seeding5days_1993-2024/re
 
 # -- general settings-----
 area_colors =['red','cyan','green','orange','blue','purple','yellow','gray']
-area_labels = ['south', 'west', 'north', 'fr_shelf', 'es_shelf', 'fr_slope', 'es_slope', 'deep']
+area_labels = ['south', 'west', 'north', 'French shelf', 'Spanish shelf', 'French slope', 'Spanish slope', 'basin']
 bathy_levels = [-1000,-200,0]
 
 # ---- function to read bathymetry data ------
@@ -64,6 +64,13 @@ def plot_origin_particles(lon,lat,origin,bathy_data,area_colors,area_labels,bath
     # Plot bathymetry contours
     ax.contour(bathy_data['lon'], bathy_data['lat'], bathy_data['depth'], levels=bathy_levels, colors='black', linewidths=0.5)
 
+    # Define two levels: sea (<=0) and land (>0) 
+    levels = [-1e9, 0, 1e9] # anything below 0, and anything above 0 
+    # Colors: ocean = transparent or blue, land = white 
+    colors = ['none', 'lightgray'] # or ['lightblue', 'white'] 
+    ax.contourf(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'], levels=levels, colors=colors)
+    ax.contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=[0],colors='black',linewidths=1)
+   
     # Add grid and title
     # ax.grid(which='both', axis='both', color='gray', linestyle='--', linewidth=0.5)
     ax.set_xlim(lon.min(), lon.max())
@@ -88,7 +95,7 @@ def plot_origin_particles(lon,lat,origin,bathy_data,area_colors,area_labels,bath
 # load bathymetry files
 bathy_data = read_bathymetry(bathy_file)
 
-age = 7
+age = 90
 
 mos = [2,5,8,11]
 yrs = np.arange(1994, 2023)
@@ -134,6 +141,11 @@ for i, mo in enumerate(mos):  # loop over seasons to get climatology
     ax.text(-2.8,47.8,lbl[cnt])
     if i==0:
         ax.set_ylabel('latitude')
+        
+    if i==3:
+        patches = [Patch(color=color, label=label) for color, label in zip(area_colors, area_labels)]
+        leg = ax.legend(handles=patches, loc='lower right', bbox_to_anchor=(1.0, -0.2), fontsize=5)    
+        leg.set_zorder(100)
     
     # plot 2nd mode
     ax=axs[1,i]
@@ -154,8 +166,6 @@ for i, mo in enumerate(mos):  # loop over seasons to get climatology
     cnt=cnt+1;
     
     
-#patches = [Patch(color=area_colors[i-1], label=area_labels[i-1]) for i in masks_to_plot]
-#ax.legend(handles=patches, loc='lower right',fontsize=8)     
 
 
 # save figure

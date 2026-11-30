@@ -33,7 +33,7 @@ sim_folder = '/data2/BIOCEAN5D/Connectivity/2026_01_08_seeding5days_1993-2024/ou
 
 # -- general settings-----
 area_colors =['red','cyan','green','orange','blue','purple','yellow','gray']
-area_labels = ['south', 'west', 'north', 'fr_shelf', 'es_shelf', 'fr_slope', 'es_slope', 'deep']
+area_labels = ['south', 'west', 'north', 'French shelf', 'Spanish shelf', 'French slope', 'Spanish slope', 'basin']
 bathy_levels = [-1000,-200,0]
 
 
@@ -72,8 +72,15 @@ def plot_trajectory_origen_age(drift_data,bathy_data,area_colors,area_labels,bat
        
     # Loop over each area and color code trajectories that end in this area with corresponding color
     # THIS COULD MAYBE BE AVOIDED IF WE ALREADY MODIFY THE .NC FILE
+    
+    # ADDED during review to randomize lines (but to be reproducible)
+    ntraj = drift_data['lon'].shape[0]
+    rng = np.random.default_rng(42)
+    selected = rng.choice(ntraj,size=int(ntraj * 0.1),replace=False) # only 10% of all lines
+    
     for mask_i in areas_to_plot:
-        for k in range(0,drift_data['lon'].shape[0],3):   #only plot every 3rd trajectory for better visibility
+        for k in selected:
+        #for k in range(0,drift_data['lon'].shape[0],3):   #only plot every 3rd trajectory for better visibility
             idx = np.isclose(age_days[k, :], -age, atol=0.01).argmax()
             if drift_data['area'][k,idx]==mask_i:
                 ax.plot(drift_data['lon'][k,:idx],drift_data['lat'][k,:idx],linewidth = .2,color=area_colors[mask_i-1])
@@ -88,7 +95,7 @@ def plot_trajectory_origen_age(drift_data,bathy_data,area_colors,area_labels,bat
     # Define two levels: sea (<=0) and land (>0) 
     levels = [-1e9, 0, 1e9] # anything below 0, and anything above 0 
     # Colors: ocean = transparent or blue, land = white 
-    colors = ['none', 'white'] # or ['lightblue', 'white'] 
+    colors = ['none', 'lightgray'] # or ['lightblue', 'white'] 
     ax.contourf(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'], levels=levels, colors=colors,zorder=10)
     ax.contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=bathy_levels,colors='black',linewidths=0.5) 
     ax.contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=[0],colors='black',linewidths=0.5,zorder=11)
@@ -150,7 +157,7 @@ ax.set_xlabel('longitude')
 ax.set_ylabel('')
 ax.text(-12.5,50,'(b)')
 
-# second subplot
+# third subplot
 yr = 2021
 mo = 5
 sim_file = f'{sim_folder}/Connectivity_backward_{yr}_{mo:02d}.nc'
@@ -162,12 +169,14 @@ ax.set_ylabel('')
 ax.text(-12.5,50,'(c)')
 
 patches = [Patch(color=area_colors[i-1], label=area_labels[i-1]) for i in masks_to_plot]
-ax.legend(handles=patches, loc='lower right',fontsize=6)     
-
+leg = ax.legend(handles=patches, loc='lower right',fontsize=6)     
+leg.set_zorder(100)
+#patches = [Patch(color=color, label=label) for color, label in zip(area_colors, area_labels)]
+#plt.legend(handles=patches, loc='lower right',fontsize=6)
 
 # save figure
 fig.tight_layout()
-fig.savefig(f'{plot_folder}/Figure_2_Trajectory_particles_origin.png',dpi=300,bbox_inches="tight")
+fig.savefig(f'{plot_folder}/Figure_3_Trajectory_particles_origin.png',dpi=300,bbox_inches="tight")
 
 
 

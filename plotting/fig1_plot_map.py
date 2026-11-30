@@ -32,7 +32,7 @@ sim_folder = '/data2/BIOCEAN5D/Connectivity/2026_01_08_seeding5days_1993-2024/ou
 
 # -- general settings-----
 area_colors =['red','cyan','green','orange','blue','purple','yellow','gray']
-area_labels = ['south', 'west', 'north', 'fr_shelf', 'es_shelf', 'fr_slope', 'es_slope', 'deep']
+area_labels = ['south', 'west', 'north', 'French shelf', 'Spanish shelf', 'French slope', 'Spanish slope', 'basin']
 bathy_levels = [-1000,-200,0]
 
 lon_min = -11
@@ -84,7 +84,7 @@ def plot_masks_particles_age(bathy_data,masks,drift_data,bathy_levels,age,legend
     # Define two levels: sea (<=0) and land (>0) 
     levels = [-1e9, 0, 1e9] # anything below 0, and anything above 0 
     # Colors: ocean = transparent or blue, land = white 
-    colors = ['none', 'white'] # or ['lightblue', 'white'] 
+    colors = ['none', 'lightgray'] # or ['lightblue', 'white'] 
     plt.contourf(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'], levels=levels, colors=colors)
     plt.contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=[0],colors='black',linewidths=1)
 
@@ -125,6 +125,9 @@ masks = mask_regions_BoB(lon_min,lon_max,lat_min,lat_max,bathy_data,res)
 age = 0
 plt.figure(figsize=(3.3,4.5))
 plt = plot_masks_particles_age(bathy_data,masks,drift_data,bathy_levels,age,area_colors,area_labels,areas=[3,4,5,6,7,0,1,2])
+
+plt.text(-12.5,50,'(b)',fontsize=10)
+
 plt.tight_layout()
 plt.savefig(f'{plot_folder}/Figure1_Map_areas_seeding_at_t0.png',dpi=300,bbox_inches="tight")
 
@@ -160,4 +163,12 @@ for region_id,label in enumerate(area_labels):
     print(label)
     print(len(longitude_per_seed[mask]))
     
+    
+    
+    
+    
+    
+    
+    
+
       

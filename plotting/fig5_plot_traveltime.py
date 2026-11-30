@@ -91,6 +91,13 @@ def plot_time_since_left_area(lon,lat,var,bathy_data,bathy_levels,clim_max,Ncolo
     # Plot bathymetry contours
     ax.contour(bathy_data['lon'], bathy_data['lat'], bathy_data['depth'], levels=bathy_levels, colors='black', linewidths=0.5)
 
+    # Define two levels: sea (<=0) and land (>0) 
+    levels = [-1e9, 0, 1e9] # anything below 0, and anything above 0 
+    # Colors: ocean = transparent or blue, land = white 
+    colors = ['none', 'lightgray'] # or ['lightblue', 'white'] 
+    ax.contourf(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'], levels=levels, colors=colors)
+    ax.contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=[0],colors='black',linewidths=1)
+    
     # Add grid and title
     #ax.grid(which='both', axis='both', color='gray', linestyle='--', linewidth=0.5)
 
@@ -173,6 +180,12 @@ for cnt, a in enumerate(area_numbers):
     # Plot bathymetry contours
     axs[i,j].contour(bathy_data['lon'], bathy_data['lat'], bathy_data['depth'], levels=bathy_levels, colors='black', linewidths=0.5)
    
+    # Define two levels: sea (<=0) and land (>0) 
+    levels = [-1e9, 0, 1e9] # anything below 0, and anything above 0 
+    # Colors: ocean = transparent or blue, land = white 
+    colors = ['none', 'lightgray'] # or ['lightblue', 'white'] 
+    axs[i,j].contourf(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'], levels=levels, colors=colors)
+    axs[i,j].contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=[0],colors='black',linewidths=1)
 
     # Add grid and title
     #ax.grid(which='both', axis='both', color='gray', linestyle='--', linewidth=0.5)

@@ -242,7 +242,7 @@ plt.show()
 fig.tight_layout()
 
 
-fig.savefig(f'{plot_folder}/Figure_10_Northward_extent.png',bbox_inches='tight')
+fig.savefig(f'{plot_folder}/Figure_10_Northward_extent_99.9.png',bbox_inches='tight')
 
 
 
@@ -442,13 +442,13 @@ lat_max_anom = lat_max_ipc - H_monthly_clim[month_idx]
 t = np.arange(len(lat_max_anom))
 slope, intercept, r_value, p_value, stderr = linregress(t, lat_max_anom)
 
-# Add the trend text to the plot
-plt.text(
-    0.05, 0.2,
-    f"trend = {slope:.4f} [°N] month$^{{-1}}$\npval = {p_value:.3g}",
-    transform=ax_hov.transAxes,
-    verticalalignment="top",
-)
+# # Add the trend text to the plot
+# plt.text(
+#     0.05, 0.2,
+#     f"trend = {slope:.4f} [°N] month$^{{-1}}$\npval = {p_value:.3g}",
+#     transform=ax_hov.transAxes,
+#     verticalalignment="top",
+# )
 
 ax_hov.set_xticks(x)
 #ax_hov.set_xticklabels([str(yy) for yy in yrs[:-1]], rotation=90)
@@ -503,5 +503,5 @@ plt.show()
 fig.tight_layout()
 
 
-fig.savefig(f'{plot_folder}/Figure_10_Northward_extent.png',bbox_inches='tight')
+fig.savefig(f'{plot_folder}/Figure_10_Northward_extent_seasonYear_99.9.png',bbox_inches='tight')
 

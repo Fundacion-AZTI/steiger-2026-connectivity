@@ -84,6 +84,13 @@ for i, age in enumerate(ages):
         axs[i].set_ylabel("Seeding subarea")
     else:
         axs[i].set_ylabel(" ")
+        
+    xlabels = ['south','west','north','Fr. shelf','Fr. slope','Sp. shelf','Sp. slope','basin']
+    ylabels = ['Fr. shelf','Fr. slope','Sp. shelf','Sp. slope','basin']
+
+    axs[i].set_xticklabels(xlabels)
+    axs[i].set_yticklabels(ylabels)
+    
     axs[i].tick_params(axis='y', labelrotation=60)
     axs[i].tick_params(axis='x', labelrotation=90)
     
@@ -119,5 +126,7 @@ for ax in axs:
     
 fig.subplots_adjust(wspace=0.06)
 plt.savefig(f"{plot_folder}/Figure_7_Connectivity_matrix.png", dpi=300, bbox_inches='tight')
+    
+ 
     
  

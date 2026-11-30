@@ -35,7 +35,7 @@ bathy_levels = [-1000,-200,0]
 def compute_monthly_mean(mix_list):
     # mix_list already contains only the desired months
     arrs = [arr.values for arr in mix_list]
-    return np.nanmean(np.stack(arrs), axis=0)
+    return np.nanmean(np.stack(arrs), axis=0)  
 
 
 
@@ -56,8 +56,8 @@ def plot_mixing_heat_map(mixing_index,lat_bins,lon_bins,bathy_data,bathy_levels,
     # Ensure mixing_index is float for NaNs
     mixing_index = mixing_index.astype(float)
     
-    vmin = -0.5
-    vmax = 6.5
+    vmin = 0
+    vmax = 7
     #cmap = plt.get_cmap('afmhot_r',vmax-vmin)
     viridis = colormaps['viridis_r'].resampled(6)
     colors = viridis(np.arange(6))
@@ -80,6 +80,13 @@ def plot_mixing_heat_map(mixing_index,lat_bins,lon_bins,bathy_data,bathy_levels,
 
     # Plot bathymetry contours
     ax.contour(bathy_data['lon'], bathy_data['lat'], bathy_data['depth'], levels=bathy_levels, colors='black', linewidths=0.5)
+    
+    # Define two levels: sea (<=0) and land (>0) 
+    levels = [-1e9, 0, 1e9] # anything below 0, and anything above 0 
+    # Colors: ocean = transparent or blue, land = white 
+    colors = ['none', 'lightgray'] # or ['lightblue', 'white'] 
+    ax.contourf(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'], levels=levels, colors=colors)
+    ax.contour(bathy_data['lon'],bathy_data['lat'],bathy_data['depth'],levels=[0],colors='black',linewidths=1)
 
     # Add grid and title
     #ax.grid(which='both', axis='both', color='gray', linestyle='--', linewidth=0.5)
@@ -151,6 +158,7 @@ for i, mo in enumerate(mos):
     mixing_mean_7  = compute_monthly_mean(mix7[i])
     mixing_mean_30 = compute_monthly_mean(mix30[i])
     mixing_mean_90 = compute_monthly_mean(mix90[i])
+    mixing_mean_90.max()
 
     # first column: 7 days
     ax, pcm = plot_mixing_heat_map(mixing_mean_7, lat_bins, lon_bins,bathy_data, bathy_levels, axs[i,0], fig)
