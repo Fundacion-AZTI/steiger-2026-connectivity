@@ -4,6 +4,13 @@
 Created on Tue Oct 28 09:32:11 2025
 
 Main script for OpenDrift simulations within the Bay of Biscay with seeding over a regular grid
+This script is embedded in driver.py script that provides start year and month for this simulation
+
+The script does the following steps:
+1. Reading of the config.py file within the simulation folder that contains all parameters and setup used in the simulation. 
+2. Creating seeding .dat - file that will be saved within the simulation folder
+3. Runs the OpenDrift simulations 
+4. Makes standard plot of particle location at end of simulation and animation of the simulation
 
 This scripts calls the following functions:
 - load_config: for general simulation configurations
@@ -58,7 +65,6 @@ simulation_folder = '/data2/nadine/github/steiger-2026-connectivity/2026_01_08_s
 
 
 
-
 # Load the config for the selected simulation
 config = load_config(simulation_folder)
 
@@ -80,20 +86,20 @@ else: # if no filenames indicated in config, use function 'create_file_name'
 
 print(f'Output will be saved in {out_file}')
 
-# Read data
+# ----- Read data ------
 #current_data = read_current_data(config.current_file)
 bathy_data = read_bathymetry(config.bathy_file)
         
 print('Done reading current and bathymetry data') 
 
-# Create seeding grid
+# ----- Create seeding grid ------
 lon_grid, lat_grid = create_seeding_grid(config.lon_min, config.lon_max, config.lat_min, config.lat_max, config.res)
 lon, lat = apply_land_mask(lat_grid, lon_grid, bathy_data)
 save_seeding_coords(lon, lat, config.res, seeding_file)
         
 print('Seeding is set up')
 
-# Run simulation
+# ----- Run simulation using velocity data and parameters defined in config.py -------
 o = setup_model(config.current_file, config.diff, config.coastl_action, yr, mo)
         
 if hasattr(config, 'exp_variables'):
@@ -102,7 +108,7 @@ else:  # if no export variables indicated, export all variables
 	o = seed_and_run(o, lon, lat, yr, mo, config.dt, config.time_step_seeding, config.duration, out_file)
 print('Model simulations are done')
 
-# Generate plots and animation
+# ------ Generate plots and animation -------
 generate_outputs(o, plot_file, animation_file)
         
 print(f'Simulation for {yr}-{mo:02d} successfully completed.')

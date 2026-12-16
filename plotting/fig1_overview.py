@@ -3,16 +3,19 @@
 """
 Created on Thu Nov 26 14:37:11 2026
 
+Plot larger area of northeast Atlantic with selected depth contours and highlight study area with red box.
+
 @author: nsteiger
 """
 
 import matplotlib.pyplot as plt
 import netCDF4 as nc
+import numpy as np
 
 bathy_file = '/data2/BIOCEAN5D/Data/GEBCO_26_11_2026/gebco_2026_n65.0_s25.0_w-20.0_e10.0.nc'
 plot_folder = '/data2/BIOCEAN5D/Connectivity/2026_01_08_seeding5days_1993-2024/paper/figures/'
 
-import numpy as np
+
 
 
 

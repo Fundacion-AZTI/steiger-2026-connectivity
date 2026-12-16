@@ -3,6 +3,11 @@
 """
 Created on Thu Jan 22 12:23:30 2026
 
+Script to determine area that each particles is located in after 0 days (seeding time), 7, 30 and 90 days of backward trajectories
+
+Input: Connectivity_backward_{yrs}_{mos:02d}.nc
+Output: Lon_Lat_Origin_{yr}_year.nc
+
 @author: nsteiger
 """
 

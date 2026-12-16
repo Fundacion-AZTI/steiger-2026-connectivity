@@ -3,6 +3,14 @@
 """
 Created on Tue Dec  2 14:22:40 2025
 
+Script to calculate how long it has taken each seeded particle to reach the seeding positions since it has left any of the defined areas.
+Saved is for each seeding lon lat and each area the time from leaving the area to reach the lon lat
+From this calculate statistics of average, std and particle count
+
+Input: Connectivity_backward_{yr}_{mo:02d}.nc
+Output: Travel_time_from_area_to_seeding_{yr}_{mo:02d}.parquet
+    time_area_lonlat_stats.csv
+
 @author: nsteiger
 """
 

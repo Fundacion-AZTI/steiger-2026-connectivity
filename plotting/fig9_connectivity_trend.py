@@ -12,7 +12,6 @@ Created on Wed Jul 15 15:09:18 2026
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
-from mpl_toolkits.axes_grid1 import make_axes_locatable
 
 
 
@@ -39,8 +38,8 @@ w = axs[0].get_position().width
 h = axs[1].get_position().height-0.15
 
 for i, age in enumerate(ages):
-    df_trend = pd.read_csv(f"{connectivity_folder}/Connectivity_matrix_{age}days_trend_deseasoned_coast_previous_seeding5days.csv")
-    df_pval= pd.read_csv(f"{connectivity_folder}/Connectivity_matrix_{age}days_pval_deseasoned_coast_previous_seeding5days.csv")
+    df_trend = pd.read_csv(f"{connectivity_folder}/Connectivity_matrix_{age}days_trend_autocorr_deseasoned_coast_previous_seeding5days.csv")
+    df_pval= pd.read_csv(f"{connectivity_folder}/Connectivity_matrix_{age}days_pval_autocorr_deseasoned_coast_previous_seeding5days.csv")
     
  #   # Create combined identifier for rows (month + seeding_area)
     df_trend['row_id'] = df_trend['seeding_area']
@@ -52,7 +51,7 @@ for i, age in enumerate(ages):
         order.append(f"{area}")
     
     # Prepare heatmap data with correct global order
-    heatmap_data = df_trend.set_index('row_id')[areas_all].loc[order]*1000
+    heatmap_data = df_trend.set_index('row_id')[areas_all].loc[order]*1000/12
     cond_data = df_pval.set_index('row_id')[areas_all].loc[order]
     
   # mask significance
@@ -149,4 +148,4 @@ for ax in axs:
 
     
 fig.subplots_adjust(wspace=0.06)
-plt.savefig(f"{plot_folder}/Figure_9_Connectivity_trend.png", dpi=300, bbox_inches='tight')
+plt.savefig(f"{plot_folder}/Figure_9_Connectivity_trend_autocorr.png", dpi=300, bbox_inches='tight')

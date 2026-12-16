@@ -3,6 +3,12 @@
 """
 Created on Wed Mar 18 07:30:07 2026
 
+Script to divide seeding area in regular lon lat bins and calculate how many different origins the particles have in each bin 
+based on origins over 7, 30 and 90 days of backward trajectories.
+
+Input: Connectivity_backward_{yr}_{mo:02d}.nc
+Output: mixing_{age}_{yr}.nc
+
 @author: nsteiger
 """
 

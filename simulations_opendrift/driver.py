@@ -1,7 +1,7 @@
 import subprocess
 
-years = [2024] 
-months = [1,2,3] 
+years = [1994,1995,1996] 
+months = [1,2,3,4,5,6,7,8,9,10,11,12] 
 
 for y in years:
     for m in months:

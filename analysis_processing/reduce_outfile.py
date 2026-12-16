@@ -3,6 +3,22 @@
 """
 Created on Fri Apr 24 12:18:10 2026
 
+Script reduces the size of output files and adds the mask (number for each region in the Bay of Biscay) of where each parcel is located at each time step
+Regions are defined as:
+    1. southern boundary
+    2. western boundary
+    3. norhtern boundary
+    4. french shelf
+    5. spanish shelf
+    6. french slope
+    7. spanish slope
+    8. deep basin
+   
+Input: Connectivity_ibi_backward_0.08deg_-900s_{yrs}_{mos:02d}_{sim_name}.nc
+Output: Connectivity_backward_{yrs}_{mos:02d}.nc
+
+Output is saved for each seeding year and month in folder /reduced and is used for further analysis.
+
 @author: nsteiger
 """
 
@@ -32,7 +48,7 @@ from modules.load_config import load_config
 # --- paths ---- CHANGE THIS TO CORRESPONDING DATA AND FOLDERS
 bathy_file = '/data2/BIOCEAN5D/Data/GEBCO_01_Oct_2025/gebco_2025_n50.6_s38.9_w-13.1_e-1.0.nc'
 out_folder = '/data2/BIOCEAN5D/Connectivity/2026_01_08_seeding5days_1993-2024/output/reduced/'
-sim_folder = '/data2/BIOCEAN5D/Connectivity/2026_01_08_seeding5days_1993-2024/output/'
+sim_folder = '/data2/BIOCEAN5D/Connectivity/2026_01_08_seeding5days_1993-2024/'
 
 
 # -- general settings-----
@@ -184,20 +200,6 @@ def assign_area_trajectories(bathy_data,drift_data,masks):
     area_filled = area_df.ffill(axis=1).values  
     # note that nans at the beginning will remain nan, which is good because this happens for particles that get seeded later and are masked
 
-#    #Extend the area for all stranded particles to assume they stay in the area where they stranded
-#    for k in range(drift_data['lon'].shape[0]):  # loop over all trajectories
-#        if np.sum(area[k, :]==0)>0: # if trajectory has no area assigned at any point in time (area = 0)
-#            indices = np.where(area[k,:]==0)[0]  #find indeces in k where area = 0
-#            #if indices[0] > 0:
-#            area[k,area[k,:]==0] = area[k,indices[0]-1] #replace all 0 with last non-zero value
-
-
-#    # still a few trajectories remain that start with area 0 but move into an area > 0
-#    indices = np.where(np.sum(area == 0, axis=1) > 0)[0]
-#    for k in indices:
-#        area[k,:] = area[k,:].max()
-    
-        
     
     # Convert area to a masked array using the same mask as lon
     area_masked = np.ma.masked_array(area_filled, mask=drift_data['lon'].mask)
@@ -222,19 +224,22 @@ bathy_data = read_bathymetry(bathy_file)
 # Load the config for the selected simulation
 config = load_config(sim_folder)
 config.fname= 'coast_previous_seeding5days'
+
+
+# create landmasks
 masks = mask_regions_BoB(config.lon_min,config.lon_max,config.lat_min,config.lat_max,bathy_data,config.res)
 
 for i, yrs in enumerate(yr):
     for j, mos in enumerate(mo):
-        out_file = f'{sim_folder}/Connectivity_ibi_backward_0.08deg_-900s_{yrs}_{mos:02d}_{sim_name}.nc'
+        out_file = f'{sim_folder}/output/Connectivity_ibi_backward_0.08deg_-900s_{yrs}_{mos:02d}_{sim_name}.nc'
         print(f"Processing: {out_file}")
         
-        # calculate origin area for each trajectory
+        # assign mask for each trajectory based on which area trejectory is located in at each time step
         drift_data = read_driftdata(out_file)
         drift_data = assign_area_trajectories(bathy_data,drift_data,masks)
         drift_data['area'] = np.asarray(drift_data['area'], dtype=np.int32)
 
-        # load data with xarray
+        # load data with xarray and remove variables not used
         ds = xr.open_dataset(out_file)
         ds = ds.drop_vars([
             'status',
